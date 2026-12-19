@@ -114,6 +114,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .main-nav a, .footer-column a { transition: color .2s ease; }
 .main-nav a:hover, .footer-column a:hover { color: var(--orange); }
 
+.menu-toggle { display: none; }
+
 .header-cta {
   padding: 11px 17px;
   border: 1px solid #dfe4dc;
@@ -583,9 +585,35 @@ h1, h2, h3 { font-family: var(--heading); }
   .header-inner { min-height: 69px; flex-wrap: wrap; gap: 10px; padding: 10px 0; }
   .brand-mark { width: 34px; height: 34px; }
   .brand-name { font-size: 11px; }
-  .main-nav {
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
     display: flex;
+    flex-direction: column;
     order: 3;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    border: 1px solid #dfe4dc;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--green-dark);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
+  .header-cta { order: 2; margin-left: auto; margin-right: 10px; }
+  .main-nav {
+    display: none;
+    order: 4;
     width: 100%;
     justify-content: space-between;
     gap: 10px;
@@ -594,6 +622,7 @@ h1, h2, h3 { font-family: var(--heading); }
     border-top: 1px solid var(--line);
     font-size: 10px;
   }
+  .main-nav.is-open { display: flex; }
   .header-cta { padding: 9px 11px; font-size: 10px; }
   .header-cta span { margin-left: 4px; }
   .hero { padding: 35px 0 54px; }
